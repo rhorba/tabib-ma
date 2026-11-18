@@ -780,3 +780,7 @@ Carried-forward open items: CNDP/Loi 09-08 filing (legal), seeded admin credenti
 ### [2026-11-18 10:30] [EXECUTE] — Batch 3: Spring Boot 4 migration planning (docs only)
 - Tech Lead: docs/migration-spring-boot-4.md — target Boot 4.1.2 (Spring 7.0.10, Tomcat 11.0.27, Jackson 3.1.7, Hibernate 7.4.13), measured impact inventory (Jackson: 2 main + 21 test files, ObjectMapper/JsonNode only; 1 SecurityFilterChain; 3 Testcontainers files; no @MockBean/javax/RestTemplate), risks (Flyway starter split = silent-failure risk), ADR-5 Proposed (recommend A: single branch after 2h spike, fallback B).
 - Scrum Master: Epic 11 (stories 11.0–11.5) appended to docs/stories-tabib-ma.md. Pending user approval.
+
+### [2026-11-18 10:55] [SHIP] — Boot 4 migration plan docs pushed
+- Summary: feat/demo-polish 8e271d5 (docs: migration plan + Epic 11). CI run 44335037224 GREEN (backend, frontend, security). Included in PR #1.
+- Status: complete
