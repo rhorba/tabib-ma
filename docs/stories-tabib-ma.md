@@ -592,7 +592,7 @@ Then current values for each metric are displayed
 ---
 
 ## Epic 11: Platform — Spring Boot 4 Migration (security-driven)
-Plan, inventory and ADR-5: `docs/migration-spring-boot-4.md`. **Deadline 2027-01-17** (`.trivyignore` expiry for spring-webmvc CVE-2026-47884/47890).
+Plan, inventory and ADR-5: `docs/migration-spring-boot-4.md`. **Deadline 2027-01-17** (`.trivyignore` expiry for Spring CVE-2026-47884/47890/47889/59313/59282 and Spring Boot CVE-2026-59414).
 
 ### Story 11.0: Remove weekday-dependent test helpers (prerequisite)
 **Priority**: Should | **Size**: S | **Specialist**: Tester
@@ -615,11 +615,11 @@ Then the helper books a strictly-future slot and the test outcome is unchanged
 ### Story 11.1: Migration spike (time-boxed 2h)
 **Priority**: Must | **Size**: S | **Specialist**: Tech Lead + Backend Dev
 
-**Description**: As the team, we want a throwaway branch on Boot 4.1.2 to measure the real breakage, so we can confirm ADR-5 option A or fall back to B.
+**Description**: As the team, we want a throwaway branch on Boot 4.1.4 to measure the real breakage, so we can confirm ADR-5 option A or fall back to B.
 
 **Acceptance Criteria**:
 ```gherkin
-Given a spike branch with Spring Boot 4.1.2 and the modular starters
+Given a spike branch with Spring Boot 4.1.4 and the modular starters
 When it compiles and the full test suite runs
 Then the number and kind of failures is recorded in docs/migration-spring-boot-4.md
 And ADR-5 is updated to Accepted (A or B) with the evidence
@@ -635,11 +635,11 @@ And springdoc 3.x compatibility with Boot 4.1 and the jjwt serializer choice are
 ### Story 11.2: Build & dependency upgrade
 **Priority**: Must | **Size**: M | **Specialist**: Backend Dev + DevOps
 
-**Description**: As the platform, I want to run on Spring Boot 4.1.2 / Spring Framework 7.0.10, so the spring-webmvc CVEs are fixed.
+**Description**: As the platform, I want to run on Spring Boot 4.1.4 / Spring Framework 7.0.12, so the Spring CVEs are fixed.
 
 **Acceptance Criteria**:
 ```gherkin
-Given build.gradle on Spring Boot 4.1.2
+Given build.gradle on Spring Boot 4.1.4
 When the app starts against an empty Postgres
 Then Flyway applies all migrations (explicit spring-boot-starter-flyway) and the actuator health is UP
 And the netty dependencyManagement pins and the jackson/tomcat ext version overrides are removed
@@ -702,7 +702,7 @@ And the regenerated OpenAPI schema.d.ts diff is reviewed and has no unintended c
 **Acceptance Criteria**:
 ```gherkin
 Given the migration is merged to main
-When the spring-webmvc entries (CVE-2026-47884, CVE-2026-47890) are deleted from .trivyignore
+When the Spring entries (CVE-2026-47884, CVE-2026-47890, CVE-2026-47889, CVE-2026-59313, CVE-2026-59282, CVE-2026-59414) are deleted from .trivyignore
 Then CI's Trivy scan is green with 0 HIGH/CRITICAL beyond any remaining, separately justified entries
 And the docker-compose backend image builds and starts on the new stack
 And an e2e video is recorded to .recordings/ (version bump)

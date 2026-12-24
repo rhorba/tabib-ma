@@ -241,3 +241,12 @@ Owner: found while wiring Batch 2 (frontend CI) and Batch 3 (axe-core) of the 20
 
 ### [2026-11-18] [DECISION] — Spring Boot 4 migration plan approved
 - User approved docs/migration-spring-boot-4.md and Epic 11 (stories 11.0–11.5). ADR-5 option A (single migration branch to Boot 4.1.2 after a 2h spike; fallback B if >~10 failures). Deadline 2027-01-17.
+
+### [2026-12-24] [BRAINSTORM] — CI red on Trivy: 5 newly published CVEs
+- Options: A) upgrade react-router + time-boxed ignore of the 2 Spring CVEs; B) Boot 4 migration now; C) react-router only.
+- Chosen: A (user). CVE-2026-59414 (CRITICAL) and CVE-2026-47889 (HIGH) have no public fix on Boot 3.5 and the affected features are unused; both expire 2027-01-17.
+- Plan change: Boot 4 target 4.1.2 → 4.1.4, since 4.1.2 is itself affected by CVE-2026-59414 (fixed in 4.1.3).
+
+### [2026-12-24] [DECISION] — 3 more CVEs time-boxed (Trivy DB update during the fix)
+- User approved ignoring CVE-2026-59313 (CRITICAL), CVE-2026-59282 (HIGH), CVE-2026-142242 (HIGH) until 2027-01-17. None reachable; evidence in .trivyignore.
+- jjwt CVE-2026-142242 has no fixed release and is not covered by Epic 11: needs its own follow-up before 2027-01-17.

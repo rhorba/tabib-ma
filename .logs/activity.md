@@ -784,3 +784,13 @@ Carried-forward open items: CNDP/Loi 09-08 filing (legal), seeded admin credenti
 ### [2026-11-18 10:55] [SHIP] — Boot 4 migration plan docs pushed
 - Summary: feat/demo-polish 8e271d5 (docs: migration plan + Epic 11). CI run 44335037224 GREEN (backend, frontend, security). Included in PR #1.
 - Status: complete
+
+### [2026-11-18 11:05] [QUICK] — Local dev environment stopped
+- Specialist: devops-devsecops
+- Understand: free host memory at session end (user request)
+- Approach: docker compose down (volumes kept) + stop the Vite dev server started this session
+- Result: stack and :5173 stopped; free RAM 0.5 GB → 4.3 GB; tabib-ma_* volumes intact
+- Verify: :5173 no response, volumes listed
+
+### [2026-12-24 21:39] [EXECUTE] — CI red (run 51445813505): Trivy CVE fix
+- react-router 8.3.0 → 8.5.5 (CVE-2026-139995/139996/139998); .trivyignore +5 entries (exp 2027-01-17); Boot 4 target 4.1.2 → 4.1.4 in plan and Epic 11.
