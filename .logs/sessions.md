@@ -459,3 +459,18 @@ Resume by: confirm next priority with the user. With the fast-follows batch and 
 
 ## SESSION_START — 2026-11-18
 Resumed after the PRD-gap batch's SESSION_END. Found: feat/demo-polish (01cc589, pushed 2026-11-08) never PR'd/logged, and its CI run 42457905255 RED on `security` only — Trivy found 16 HIGH/CRITICAL CVEs published since August (jackson-core/databind, netty-handler, tomcat-embed-core, spring-webmvc; vite, source-map-js). Not introduced by that commit; main would fail the same scan today.
+
+## SESSION_END — 2026-11-18
+Found feat/demo-polish (01cc589, Nov 8) unshipped with CI red on Trivy (new CVEs since August). User picked option B: patch + time-boxed accepts now, plan Spring Boot 4 separately.
+
+Done:
+  - **Batch 1**: jackson 2.21.7, netty 4.1.137, tomcat 10.1.62, vite 8.3.8, source-map-js 1.2.2. `.trivyignore` (new, wired into ci.yml) with 3 user-accepted, time-boxed entries expiring 2027-01-17: spring-webmvc CVE-2026-47884/47890 (Boot 4 only), picomatch CVE-2026-112366 (no fix exists, dev-only).
+  - **Batch 2**: VERIFY backend 339/339 (93.3%), frontend 177/177 (84.0%), e2e 19/19. First push red on a pre-existing weekday-dependent test (ConsultationControllerIntegrationTest, nextOrSame on a Wednesday) — fixed (9812c80). CI green. **PR #1 opened** (feat/demo-polish → main), awaiting user merge.
+  - **Batch 3**: docs/migration-spring-boot-4.md (target Boot 4.1.2, inventory, risks, ADR-5 option A approved) + Epic 11 stories 11.0–11.5. Pushed (8e271d5), CI green.
+  - Local env: reset tabib-ma_pgdata DB password to match .env (changed Nov 6), user-approved.
+
+Local state: docker-compose stack (db/redis/backend) up; Vite dev server on 5173 still running (its parent shell was reaped for low memory). Host memory was very tight (~0.5 GB free; WSL VM ~5.8 GB) — an unrelated trivy/testcontainers container from another process was running.
+
+Carried-forward open items: merge PR #1 (user); Epic 11 — Spring Boot 4 migration, must land before 2027-01-17 (start with 11.0 date-flaky helpers, then 11.1 spike); CNDP/Loi 09-08 filing; seeded admin credential rotation; NFR-7 video vendor; NFR-6 manual screen-reader pass.
+
+Resume by: confirm PR #1 is merged, then Story 11.0 → 11.1 spike, following UNDERSTAND → BRAINSTORM → PLAN gates.
